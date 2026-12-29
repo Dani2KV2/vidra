@@ -26,7 +26,7 @@ npm run ios:open
 Ai nevoie de Apple Developer Program. Schimbă întâi `ro.vidra.invatacod` cu un identificator al tău, în `capacitor.config.json` și în Xcode (Bundle Identifier).
 
 ## Ca pagină web
-Pune conținutul folderului `public/` pe orice server de fișiere statice, cu HTTPS. Pe iPhone: Safari → Partajare → „Adaugă pe ecranul principal”. După prima deschidere merge și fără internet.
+Pe GitHub Pages: o singură dată, Settings → Pages → Source → „GitHub Actions”. Apoi fiecare schimbare din `public/` ajunsă pe `main` se publică singură. Altfel, pune conținutul folderului `public/` pe orice server de fișiere statice, cu HTTPS. Pe iPhone: Safari → Partajare → „Adaugă pe ecranul principal”. După prima deschidere merge și fără internet.
 
 ## Verificare
 ```bash

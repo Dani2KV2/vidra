@@ -22,6 +22,7 @@ Rulează `npm run check` după orice schimbare în lecții și `npm test` după 
 - `public/licenses/`: licențele componentelor, afișate în Profil → Licențe. Trebuie să rămână în aplicație.
 - `ios/`: proiectul Xcode. `ios/App/App/public` și `CapApp-SPM/Package.swift` sunt generate, nu se editează.
 - `.github/workflows/ios.yml`: construiește un IPA nesemnat pe un Mac GitHub cu Xcode 27.
+- `.github/workflows/pages.yml`: publică `public/` pe GitHub Pages la fiecare schimbare de pe `main`.
 
 ## Formatul lecțiilor
 `T` teorie, `Q` grilă (prima variantă e cea corectă, se amestecă la afișare), `F` completează `___`, `O` ordonează rândurile, `B` găsește rândul greșit (numărat de la 0), `P` scrie rezultatul, `M` potrivește perechi, `C` scrie cod.
