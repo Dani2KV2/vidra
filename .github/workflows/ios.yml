@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   ipa:
-    runs-on: xcode-27 # Capacitor 9 cere Xcode 27
+    runs-on: macos-26-intel # Mac-urile ARM sunt la coadă; Capacitor 9.1.1 merge și cu Xcode 26
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
