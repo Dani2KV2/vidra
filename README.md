@@ -14,7 +14,7 @@ Apoi deschide http://localhost:8000.
 3. Instalează `Vidra.ipa` cu AltStore, SideStore sau Sideloadly, care îl semnează cu contul tău Apple. Cu un cont gratuit, semnătura ține 7 zile, apoi se reînnoiește din aceeași aplicație.
 
 ## Pe iPhone, cu Mac
-Ai nevoie de Xcode 27 și Node 24.
+Ai nevoie de Xcode 26 sau mai nou și de Node 24.
 ```bash
 npm ci
 npm run ios:sync

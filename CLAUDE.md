@@ -21,7 +21,8 @@ Rulează `npm run check` după orice schimbare în lecții și `npm test` după 
 - `public/sw.js`: mersul fără internet în browser. Orice fișier nou din `public/` trebuie trecut în `FILES`.
 - `public/licenses/`: licențele componentelor, afișate în Profil → Licențe. Trebuie să rămână în aplicație.
 - `ios/`: proiectul Xcode. `ios/App/App/public` și `CapApp-SPM/Package.swift` sunt generate, nu se editează.
-- `.github/workflows/ios.yml`: construiește un IPA nesemnat pe un Mac GitHub cu Xcode 27.
+- `.github/workflows/ios.yml`: construiește un IPA nesemnat pe un Mac Intel de la GitHub, cu Xcode 26. Cele ARM (`xcode-27`, `macos-26`) stăteau la coadă și jobul pica.
+- Capacitor e fixat la 9.1.1: de la 9.2.0 folosește API-uri iOS 27.1 și cere Xcode 27.
 - `.github/workflows/pages.yml`: publică `public/` pe GitHub Pages la fiecare schimbare de pe `main`.
 
 ## Formatul lecțiilor
@@ -51,6 +52,6 @@ Skulpt acoperă lecțiile, dar nu tot Python 3: fără fișiere, fără pip, bib
 - Minimul este iOS 16: fără `light-dark()` și alte funcții CSS sau JS mai noi. Culorile temei întunecate sunt scrise de două ori, la începutul stilurilor.
 
 ## Ce nu există încă
-- Un build iOS rulat și o verificare pe un iPhone real (totul a fost testat în Chromium, cu puntea nativă simulată).
+- O verificare pe un iPhone real (IPA-ul se construiește, dar totul a fost testat doar în Chromium, cu puntea nativă simulată).
 - Notificări în varianta web.
 - Alte limbaje pe lângă Python și JavaScript.
