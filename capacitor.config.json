@@ -1,0 +1,11 @@
+{
+  "appId": "ro.vidra.invatacod",
+  "appName": "Vidra",
+  "webDir": "public",
+  "backgroundColor": "#0b4a5a",
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SystemBars": { "style": "DARK" },
+    "Keyboard": { "resize": "native" }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "vidra",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Vidra învață cod: aplicație iOS și web de învățat Python și JavaScript, în română",
+  "scripts": {
+    "dev": "python3 -m http.server 8000 -d public",
+    "check": "node tests/check.mjs",
+    "test": "node tests/check.mjs && node tests/play.mjs && node tests/device.mjs",
+    "icons": "node scripts/icons.mjs",
+    "ios:sync": "cap sync ios",
+    "ios:open": "cap open ios"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "playwright": "^1.49.0"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/keyboard": "^9.0.0",
+    "@capacitor/local-notifications": "^9.0.1",
+    "@capacitor/preferences": "^9.0.3"
+  }
+}

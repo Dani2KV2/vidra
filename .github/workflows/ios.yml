@@ -1,0 +1,36 @@
+# Construiește Vidra.ipa pe un Mac de la GitHub. IPA-ul e nesemnat: AltStore, SideStore sau Sideloadly îl semnează cu contul tău Apple.
+name: IPA iOS
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  ipa:
+    runs-on: xcode-27 # Capacitor 9 cere Xcode 27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run check
+      - run: npx cap sync ios
+      - name: Build
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} build
+      - name: Împachetare
+        run: |
+          mkdir -p dist/Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app dist/Payload/
+          cd dist && zip -qry Vidra.ipa Payload
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Vidra-ipa
+          path: dist/Vidra.ipa
+          if-no-files-found: error
